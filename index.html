@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Like Frogs 🐸 - Jump & Collect Adventure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #1a472a 0%, #2d5a3d 50%, #1a472a 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0,0,0,0.3);
+            border-bottom: 4px solid #4ecca3;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #a8e6cf;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .frog-emoji {
+            display: inline-block;
+            animation: hop 1s ease-in-out infinite;
+        }
+
+        @keyframes hop {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(-10deg); }
+            75% { transform: scale(1.1) rotate(10deg); }
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Game Container */
+        .game-section {
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 3px solid #4ecca3;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .game-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #4ecca3;
+        }
+
+        #game-container {
+            position: relative;
+            border: 4px solid #4ecca3;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(78, 204, 163, 0.4);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        #game-canvas {
+            display: block;
+            background: linear-gradient(180deg, #0f0f23 0%, #1a1a2e 100%);
+        }
+
+        /* Controls Info */
+        .controls {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(78, 204, 163, 0.2);
+            border-radius: 10px;
+        }
+
+        .controls h3 {
+            color: #4ecca3;
+            margin-bottom: 15px;
+        }
+
+        .key-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .key-item {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #4ecca3;
+        }
+
+        .key {
+            display: inline-block;
+            background: linear-gradient(180deg, #fff 0%, #ddd 100%);
+            color: #333;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-weight: bold;
+            box-shadow: 0 4px 0 #999;
+            margin: 0 5px;
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: rgba(0,0,0,0.4);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #4ecca3;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(78, 204, 163, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: #4ecca3;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: #a8e6cf;
+            line-height: 1.6;
+        }
+
+        /* Enemies Section */
+        .enemies {
+            background: rgba(0,0,0,0.4);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 2px solid #e94560;
+        }
+
+        .enemies h2 {
+            text-align: center;
+            color: #e94560;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .enemy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .enemy-card {
+            background: rgba(233, 69, 96, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e94560;
+            text-align: center;
+        }
+
+        .enemy-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .enemy-card h3 {
+            color: #ff6b6b;
+            margin-bottom: 8px;
+        }
+
+        .enemy-card p {
+            color: #ffb3b3;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Tips Section */
+        .tips {
+            background: linear-gradient(135deg, rgba(78, 204, 163, 0.3), rgba(45, 90, 61, 0.3));
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 2px solid #4ecca3;
+        }
+
+        .tips h2 {
+            text-align: center;
+            color: #4ecca3;
+            margin-bottom: 25px;
+            font-size: 2rem;
+        }
+
+        .tip-list {
+            list-style: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tip-list li {
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            border-left: 4px solid #4ecca3;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .tip-list li::before {
+            content: "🐸 ";
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0,0,0,0.4);
+            border-top: 4px solid #4ecca3;
+            color: #a8e6cf;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        .heart {
+            color: #e94560;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Floating frogs background */
+        .floating-frogs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .float-frog {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.1;
+            animation: float-up 15s linear infinite;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Play Button */
+        .play-btn {
+            display: inline-block;
+            background: linear-gradient(180deg, #4ecca3 0%, #3db892 100%);
+            color: #fff;
+            padding: 18px 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #2d8a70, 0 15px 30px rgba(0,0,0,0.4);
+            transition: all 0.2s;
+            margin-top: 20px;
+            text-decoration: none;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #2d8a70, 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .play-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #2d8a70, 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .game-section {
+                padding: 15px;
+            }
+
+            #game-container {
+                max-width: 100%;
+            }
+
+            #game-canvas {
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating frogs background -->
+    <div class="floating-frogs" id="floatingFrogs"></div>
+
+    <header>
+        <h1><span class="frog-emoji">🐸</span> I Like Frogs <span class="frog-emoji">🐸</span></h1>
+        <p class="subtitle">Jump, Collect, and Survive in This Froggy Adventure!</p>
+        <a href="#game" class="play-btn">🎮 Play Now!</a>
+    </header>
+
+    <main>
+        <!-- Game Section -->
+        <section class="game-section" id="game">
+            <h2>🎮 Play the Game</h2>
+            <div id="game-container">
+                <canvas id="game-canvas" width="900" height="600"></canvas>
+            </div>
+            <div class="controls">
+                <h3>🕹️ Controls</h3>
+                <div class="key-grid">
+                    <div class="key-item">
+                        <span class="key">←</span> <span class="key">→</span>
+                        <p>Move Left / Right</p>
+                    </div>
+                    <div class="key-item">
+                        <span class="key">SPACE</span>
+                        <p>Jump</p>
+                    </div>
+                    <div class="key-item">
+                        🐸 Stomp Enemies
+                        <p>Jump on their heads!</p>
+                    </div>
+                    <div class="key-item">
+                        💎 Collect 5 Crystals
+                        <p>Unlock the portal!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Beautiful Graphics</h3>
+                <p>Ultra-realistic character with detailed animations, flowing hair, and dynamic clothing!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👾</div>
+                <h3>4 Enemy Types</h3>
+                <p>Walkers, Flyers, Spikers, and Jumpers - each with unique behaviors and attacks!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Infinite Levels</h3>
+                <p>Procedurally generated platforms that get harder as you progress. How far can you go?</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>Collect & Explore</h3>
+                <p>Gather crystals, unlock portals, and discover new challenges in every level!</p>
+            </div>
+        </section>
+
+        <!-- Enemies Section -->
+        <section class="enemies">
+            <h2>⚠️ Watch Out for These Enemies!</h2>
+            <div class="enemy-grid">
+                <div class="enemy-card">
+                    <div class="enemy-emoji">🔴</div>
+                    <h3>Walker</h3>
+                    <p>Patrols back and forth. Jump on its head to defeat it!</p>
+                </div>
+                <div class="enemy-card">
+                    <div class="enemy-emoji">🦇</div>
+                    <h3>Flyer</h3>
+                    <p>Flies in waves with flapping wings. Time your jumps carefully!</p>
+                </div>
+                <div class="enemy-card">
+                    <div class="enemy-emoji">🦔</div>
+                    <h3>Spiker</h3>
+                    <p>Stationary with extending spikes. Watch the pattern and strike!</p>
+                </div>
+                <div class="enemy-card">
+                    <div class="enemy-emoji">🐸</div>
+                    <h3>Jumper</h3>
+                    <p>Hops around unpredictably. Bouncy and dangerous!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="tips">
+            <h2>💡 Pro Tips</h2>
+            <ul class="tip-list">
+                <li>Always land on platforms safely - falling is instant death!</li>
+                <li>Stomp enemies from above - touching them from the side hurts you!</li>
+                <li>Collect all 5 crystals quickly to unlock the portal faster.</li>
+                <li>Use the arrow keys for precise movement control.</li>
+                <li>Watch enemy patterns before jumping - timing is everything!</li>
+                <li>Higher levels have more enemies and trickier platform layouts.</li>
+                <li>Your health regenerates a bit when you complete a level.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Made with <span class="heart">❤️</span> for frog lovers everywhere</p>
+        <p>🐸 I Like Frogs © 2026 | Jump Stomp Repeat 🐸</p>
+    </footer>
+
+    <!-- Load the game -->
+    <script src="game.js"></script>
+</body>
+</html>
